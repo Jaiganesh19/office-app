@@ -4,6 +4,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 
 export default defineConfig({
-  base: "/office-management./",
+  base: "/office-app/",
   plugins: [react()],
 });
