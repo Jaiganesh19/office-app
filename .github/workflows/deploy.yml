@@ -1,0 +1,37 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: AIzaSyA2V_gIporvGGCrrJA8gzHV_w9nt8t-RS0
+          VITE_FIREBASE_AUTH_DOMAIN: live-employee-tracking-system.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: live-employee-tracking-system
+          VITE_FIREBASE_STORAGE_BUCKET: live-employee-tracking-system.firebasestorage.app
+          VITE_FIREBASE_MESSAGING_SENDER_ID: "717689096230"
+          VITE_FIREBASE_APP_ID: "1:717689096230:web:c399fe63cee972a9e87ee7"
+          VITE_FIREBASE_MEASUREMENT_ID: G-7M3QQG3082
+          VITE_FIREBASE_DATABASE_URL: https://live-employee-tracking-system-default-rtdb.firebaseio.com
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
